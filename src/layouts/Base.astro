@@ -1,0 +1,79 @@
+---
+import { TEXT, type Lang } from '../text';
+
+const { lang, title, description } = Astro.props as { lang: Lang; title: string; description: string };
+// The site sits under a folder on GitHub Pages, so every address starts with it.
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pages = { ne: root, en: `${root}en/` };
+const t = TEXT[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ne' ? 'ne_NP' : 'en_US'} />
+    {/* These need full addresses, built from `site` in astro.config.mjs. */}
+    {Astro.site && Object.entries(pages).map(([l, to]) => <link rel="alternate" hreflang={l} href={new URL(to, Astro.site).href} />)}
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Language / भाषा">
+        <a href={pages.ne} lang="ne" aria-current={lang === 'ne' ? 'page' : undefined}>नेपाली</a>
+        <a href={pages.en} lang="en" aria-current={lang === 'en' ? 'page' : undefined}>English</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <img src={`${root}koshi-labs.svg`} width="40" height="40" alt="" />
+      <span class="name" lang="en">Koshi Labs</span>
+      <a class="code" href="https://github.com/Koshi-Labs/nepal-who-puts-whom">{t.code}</a>
+      <span class="independent">{t.independent}</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face { font-family: 'Newsreader Title'; src: url('/fonts/Newsreader-Title.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#faf9f5, #1f1f1e);
+    --ink: light-dark(#1f1e1d, #e8e6e0);
+    --ink-2: light-dark(#66655e, #a5a39b);
+    --grid: light-dark(#e9e7dd, #31312e);
+    --axis: light-dark(#c4c1b4, #4d4c46);
+    --rest: light-dark(#8f8c82, #77756d);
+    --a: light-dark(#6a55b8, #9a89d6);
+    --b: light-dark(#bd5d38, #cf7a52);
+  }
+  * { box-sizing: border-box; }
+  body { max-width: 1040px; margin: 0 auto; padding: 0 20px; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif; }
+  :lang(ne) { line-height: 1.7; }
+  h1 { margin: 8px 0 20px; font-size: clamp(25px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { margin: 0; font-size: 24px; line-height: 1.35; text-wrap: balance; }
+  h3 { margin: 0; font-size: 19px; }
+  :lang(ne):is(h1, h2, h3) { letter-spacing: 0; line-height: 1.45; }
+  /* Serif headings in English only, from fonts readers already have. Nepali would need a download. */
+  :lang(en):is(h1, h2, h3) { font-family: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-weight: 600; letter-spacing: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+</style>
+
+<style>
+  nav { display: flex; justify-content: flex-end; gap: 4px; padding-top: 12px; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--ink-2); text-decoration: none; }
+  nav a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 72px; padding: 24px 0 40px; border-top: 1px solid var(--grid); }
+  footer img { display: block; border-radius: 2px; }
+  .name { font: 500 24px/1 'Newsreader Title', Georgia, serif; letter-spacing: -0.01em; }
+  .code { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink-2); }
+  .independent { margin-left: auto; font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 600px) { .independent { width: 100%; margin: 0; } }
+</style>

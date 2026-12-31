@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import StateMap from './StateMap.svelte';
+import data from '../data/map.json';
+import type { MapData } from '../map/types';
+import { TEXT, type Lang } from '../text';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = TEXT[lang].map;
+const other = lang === 'en' ? 'ne' : 'en';
+const { offices, links } = data as MapData;
+// Only this page's language is sent to the reader.
+const shownOffices = offices.map(({ id, group, seats, article, source, holders, [lang]: text }) => ({
+  id, group, seats, article, source, ...text, // A name with no official spelling in this language is shown as the source writes it.
+  holders: holders.map((h) => ({ ...h[lang], name: h[lang].name || h[other].name, nameLang: h[lang].name || !h[other].name ? undefined : other, source: h.source })),
+}));
+const shownLinks = links.map(({ from, to, type, article, source, step, role, [lang]: words }) => ({ from, to, type, article, source, step, role, ...words }));
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <h1>{t.title}</h1>
+  <StateMap lang={lang} offices={shownOffices} links={shownLinks} client:load />
+</Base>
+
+<style>
+  /* In line with the map, which is wider than the text column. */
+  @media (min-width: 960px) { h1 { margin-inline: calc(50% - min(640px, 50vw - 20px)); } }
+</style>
