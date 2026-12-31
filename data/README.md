@@ -9,6 +9,24 @@ Four hand-checked tables with a source on every row. `scripts/build_map_data.py`
 | `holders.csv` | Who holds each office. |
 | `members.csv` | Members of the House of Representatives and the National Assembly. |
 
+## Columns
+
+Columns that end in `_en` and `_ne` hold the same text in English and Nepali.
+
+| Column | In | Meaning |
+|---|---|---|
+| `id` | offices | The office's ID, used by every other table and in the map's address |
+| `office` | holders, members | ID of the office the person holds |
+| `from`, `to` | links | ID of the office that acts, and of the office it acts on |
+| `type` | links | `elects`, `majority` (gives its confidence), `recommends`, `hearing`, `appoints` or `member` (has a seat) |
+| `group` | offices | `people`, `parliament`, `executive`, `judiciary`, `commission` or `subnational` |
+| `seats` | offices | Number of seats, for the two houses of parliament |
+| `article` | offices, links | Article of the constitution |
+| `role_en`, `role_ne` | holders | Which post, where an office has more than one |
+| `seat_en`, `seat_ne` | members | Constituency, or how the member was chosen |
+| `since` | holders, members | Date the person took office, if the source gives it |
+| `source`, `checked` | all, people only | Page the row comes from, and the date it was read |
+
 ## offices.csv and links.csv
 
 Checked on 23 December 2026 against the article text of [Constitute's English translation](https://www.constituteproject.org/constitution/Nepal_2016) (revised 2016). The Nepali wording is our own, not the official text, and has not been read by a native speaker. In `links.csv`:

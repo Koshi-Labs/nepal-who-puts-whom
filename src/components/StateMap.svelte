@@ -185,6 +185,11 @@
         <label><input type="radio" name="layout" value={id} bind:group={layout} onchange={() => (moving = true)} /><span>{t.layouts[id]}</span></label>
       {/each}
     </fieldset>
+    <ul class="key" aria-label={t.key}>
+      {#each ['elects', 'recommends', 'hearing', 'appoints', 'member'] as const as type}
+        <li><svg viewBox="0 0 30 8" aria-hidden="true"><path class="link {type}" d="M0,4H{type === 'member' ? 24 : 30}" />{#if type === 'member'}<circle class="tip" cx="26" cy="4" r="3.5" />{/if}</svg>{t.lines[type]}</li>
+      {/each}
+    </ul>
   </div>
 
   <div class="map" class:ready bind:clientWidth={width}>
@@ -196,6 +201,7 @@
           <marker id="tip-{side}" class={side} viewBox="0 0 9 8" refX="2.5" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0,0L9,4L0,8Z" /></marker>
           <marker id="seat-{side}" class={side} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><circle class="tip" cx="4" cy="4" r="3.5" /></marker>
         {/each}
+        <marker id="seat" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><circle class="tip" cx="4" cy="4" r="3.5" /></marker>
       </defs>
       {#each drawn.regions as r}
         <g class="region {r.group}">
@@ -205,7 +211,7 @@
       {/each}
       <g class="faint">
         <!-- Hearings would add twenty lines from the two houses, so they are drawn only for the chosen office. -->
-        {#each links.filter((l) => l.type !== 'hearing') as l}<path class="link {l.type}" d={drawn.path(l.from, l.to)} />{/each}
+        {#each links.filter((l) => l.type !== 'hearing') as l}<path class="link {l.type}" d={drawn.path(l.from, l.to)} marker-end={l.type === 'member' ? 'url(#seat)' : undefined} />{/each}
       </g>
       {#key `${focus} ${layout}`}
         <g class="lit">
@@ -280,10 +286,14 @@
   .segments span:hover { background: var(--grid); }
   .segments input:checked + span { background: var(--ink); color: var(--page); }
   .segments input:focus-visible + span { outline: 2px solid var(--a); outline-offset: -4px; }
-  /* Four styles: thick for elections, dashed for a say that does not decide, thin for appointments and, with a dot at the end, for seats. */
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+  .key li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .key svg { flex: none; width: 30px; height: 8px; }
+  /* Five styles: thick for elections, dashed for a recommendation, dotted for a hearing, thin for appointments and, with a dot at the end, for seats. */
   .link { fill: none; stroke: var(--line, var(--ink-2)); stroke-width: 1.6; }
   .link:is(.elects, .majority) { stroke-width: 3.2; }
-  .link:is(.recommends, .hearing) { stroke-dasharray: 6 4; }
+  .recommends { stroke-dasharray: 6 4; }
+  .link.hearing { stroke-width: 2.6; stroke-dasharray: 0 5.5; stroke-linecap: round; }
   .tip { fill: var(--line, var(--ink-2)); }
 
   .map > svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }

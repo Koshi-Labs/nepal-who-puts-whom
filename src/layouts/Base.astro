@@ -6,6 +6,8 @@ const { lang, title, description } = Astro.props as { lang: Lang; title: string;
 const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pages = { ne: root, en: `${root}en/` };
 const t = TEXT[lang];
+const full = (path: string) => new URL(path, Astro.site).href;
+const about = `https://koshilabs.prayashjoshi.com/${lang === 'ne' ? 'ne/' : ''}who-puts-whom/`;
 ---
 
 <!doctype html>
@@ -20,8 +22,15 @@ const t = TEXT[lang];
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={lang === 'ne' ? 'ne_NP' : 'en_US'} />
     {/* These need full addresses, built from `site` in astro.config.mjs. */}
-    {Astro.site && Object.entries(pages).map(([l, to]) => <link rel="alternate" hreflang={l} href={new URL(to, Astro.site).href} />)}
-    <link rel="icon" href="data:," />
+    <meta property="og:url" content={full(pages[lang])} />
+    <meta property="og:image" content={full(`${root}share-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={full(pages[lang])} />
+    {Object.entries(pages).map(([l, to]) => <link rel="alternate" hreflang={l} href={full(to)} />)}
+    <link rel="icon" type="image/svg+xml" href={`${root}koshi-labs.svg`} />
   </head>
   <body>
     <header>
@@ -34,7 +43,8 @@ const t = TEXT[lang];
     <footer>
       <img src={`${root}koshi-labs.svg`} width="40" height="40" alt="" />
       <span class="name" lang="en">Koshi Labs</span>
-      <a class="code" href="https://github.com/Koshi-Labs/nepal-who-puts-whom">{t.code}</a>
+      <a class="more" href={about}>{t.about}</a>
+      <a class="more" href="https://github.com/Koshi-Labs/nepal-who-puts-whom">{t.code}</a>
       <span class="independent">{t.independent}</span>
     </footer>
   </body>
@@ -67,13 +77,15 @@ const t = TEXT[lang];
 </style>
 
 <style>
+  /* In line with the map, which is wider than the text column. */
+  @media (min-width: 960px) { header, footer { margin-inline: calc(50% - min(640px, 50vw - 20px)); } }
   nav { display: flex; justify-content: flex-end; gap: 4px; padding-top: 12px; }
   nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--ink-2); text-decoration: none; }
   nav a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 72px; padding: 24px 0 40px; border-top: 1px solid var(--grid); }
   footer img { display: block; border-radius: 2px; }
   .name { font: 500 24px/1 'Newsreader Title', Georgia, serif; letter-spacing: -0.01em; }
-  .code { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink-2); }
+  .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink-2); }
   .independent { margin-left: auto; font-size: 14px; color: var(--ink-2); }
   @media (max-width: 600px) { .independent { width: 100%; margin: 0; } }
 </style>

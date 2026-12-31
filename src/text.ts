@@ -6,11 +6,13 @@ export const TEXT = {
   en: {
     close: 'Close',
     map: {
-      title: 'Who puts whom in office',
+      title: 'Who puts whom in office in Nepal',
       description: "An interactive map of Nepal's federal offices: who elects, appoints and recommends whom, and who holds each office now.",
       map: 'Map of federal offices',
       layout: 'Shape of the map',
       layouts: { topdown: 'Top-down', circle: 'Circle' },
+      key: 'What the lines mean',
+      lines: { elects: 'vote or confidence', recommends: 'recommendation', hearing: 'hearing', appoints: 'appointment', member: 'seat' },
       groups: { people: 'People', parliament: 'Parliament', executive: 'Executive', judiciary: 'Judiciary', commission: 'Constitutional bodies', subnational: 'Provinces and local' },
       // The word beside the other office on the map. `in`: that office acts on the chosen one. `out`: the chosen one acts on it.
       verbs: {
@@ -41,17 +43,20 @@ export const TEXT = {
       lawLoading: 'Loading…',
       lawFailed: 'The text did not load. Close this and try again.',
     },
+    about: 'About this map',
     code: 'Code and data',
     independent: 'Independent. Not affiliated with the Government of Nepal.',
   },
   ne: {
     close: 'बन्द गर्नुहोस्',
     map: {
-      title: 'कसले कसलाई पदमा पुर्‍याउँछ',
+      title: 'नेपालमा कसले कसलाई पदमा पुर्‍याउँछ',
       description: 'नेपालका संघीय पदहरूको अन्तरक्रियात्मक नक्सा: कसले कसको निर्वाचन, नियुक्ति र सिफारिस गर्छ, र अहिले पदमा को छन्।',
       map: 'संघीय पदहरूको नक्सा',
       layout: 'नक्साको आकार',
       layouts: { topdown: 'माथिबाट तल', circle: 'वृत्त' },
+      key: 'रेखाको अर्थ',
+      lines: { elects: 'मत वा विश्वास', recommends: 'सिफारिस', hearing: 'सुनुवाइ', appoints: 'नियुक्ति', member: 'सदस्यता' },
       groups: { people: 'जनता', parliament: 'संसद्', executive: 'कार्यपालिका', judiciary: 'न्यायपालिका', commission: 'संवैधानिक निकाय', subnational: 'प्रदेश र स्थानीय तह' },
       verbs: {
         in: { elects: 'चुन्छ', majority: 'विश्वास दिन्छ', appoints: 'नियुक्त गर्छ', recommends: 'सिफारिस गर्छ', hearing: 'सुनुवाइ गर्छ', member: 'सदस्य हुन्छ', chair: 'अध्यक्षता गर्छ', head: 'नेतृत्व गर्छ' },
@@ -81,6 +86,7 @@ export const TEXT = {
       lawLoading: 'खुल्दै…',
       lawFailed: 'पाठ खुलेन। यसलाई बन्द गरेर फेरि प्रयास गर्नुहोस्।',
     },
+    about: 'यो नक्साबारे',
     code: 'कोड र तथ्याङ्क',
     independent: 'स्वतन्त्र। नेपाल सरकारसँग कुनै सम्बन्ध छैन।',
   },

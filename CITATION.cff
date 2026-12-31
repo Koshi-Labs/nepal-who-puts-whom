@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this map or its tables, please cite it with the version you used.
+title: Who puts whom in office in Nepal
+type: dataset
+abstract: Who elects, appoints and recommends whom in 26 of Nepal's federal offices and bodies, with the constitution article for each link and the official source for each officeholder. Tables in Nepali and English, with an interactive map.
+authors:
+  - given-names: Prayash
+    family-names: Joshi
+    affiliation: Koshi Labs
+version: 0.1.0
+date-released: 2026-12-31
+license: CC-BY-4.0
+url: https://github.com/Koshi-Labs/nepal-who-puts-whom
+references:
+  - type: blog
+    title: Who puts whom in office in Nepal
+    authors:
+      - given-names: Prayash
+        family-names: Joshi
+        affiliation: Koshi Labs
+    date-published: 2026-12-31
+    url: https://koshilabs.prayashjoshi.com/who-puts-whom/
+    notes: The article about this map
+keywords:
+  - Nepal
+  - constitution
+  - public offices
+  - appointments
+  - civic data
